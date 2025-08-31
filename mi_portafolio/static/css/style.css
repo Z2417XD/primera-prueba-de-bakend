@@ -1,0 +1,360 @@
+:root {
+    --color-primario: #6366f1;
+    --color-secundario: #ec4899;
+    --color-acento: #10b981;
+    --color-warning: #f59e0b;
+    --gradiente-principal: linear-gradient(135deg, #6366f1 0%, #ec4899 50%, #10b981 100%);
+    --gradiente-secundario: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+    --sombra-flotante: 0 20px 40px rgba(99, 102, 241, 0.15);
+    --sombra-hover: 0 30px 60px rgba(99, 102, 241, 0.25);
+    --color-texto-blanco: #ffffff;
+    --color-texto-gris: #888888;
+    --color-borde: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--color-texto-blanco);
+}
+
+/* Texto blanco para todos los títulos */
+h1, h2, h3, h4, h5, h6,
+.texto-blanco {
+    color: var(--color-texto-blanco) !important;
+}
+
+/* Títulos con gradiente */
+.texto-gradiente {
+    background: var(--gradiente-principal);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Animación de fondo */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+    z-index: -1;
+    animation: fondoFlotante 15s ease-in-out infinite;
+}
+
+@keyframes fondoFlotante {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-20px) rotate(1deg); }
+    66% { transform: translateY(10px) rotate(-1deg); }
+}
+
+/* Navbar moderna */
+.navbar-moderna {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--color-texto-blanco) !important;
+}
+
+.nav-link {
+    color: var(--color-texto-blanco) !important;
+    font-weight: 500;
+    margin: 0 10px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: var(--gradiente-principal);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover {
+    color: #fbbf24 !important;
+    transform: translateY(-2px);
+}
+
+/* Botones animados */
+.btn-animado {
+    background: var(--gradiente-principal);
+    border: none;
+    color: var(--color-texto-blanco);
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 50px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--sombra-flotante);
+}
+
+.btn-animado::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s;
+}
+
+.btn-animado:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--sombra-hover);
+    color: var(--color-texto-blanco);
+}
+
+.btn-animado:hover::before {
+    left: 100%;
+}
+
+/* Tarjetas con efectos 3D */
+.tarjeta-proyecto {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.tarjeta-proyecto:hover {
+    transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+}
+
+.imagen-proyecto {
+    border-radius: 15px;
+    transition: all 0.4s ease;
+    overflow: hidden;
+}
+
+.imagen-proyecto:hover {
+    transform: scale(1.05) rotate(1deg);
+}
+
+.imagen-proyecto img {
+    transition: all 0.4s ease;
+    filter: brightness(0.8);
+}
+
+.imagen-proyecto:hover img {
+    transform: scale(1.1) rotate(2deg);
+    filter: brightness(1.1);
+}
+
+/* Animaciones de entrada */
+.animacion-entrada {
+    opacity: 0;
+    transform: translateY(50px);
+    animation: entradaFadeUp 0.8s ease forwards;
+}
+
+.animacion-entrada-retrasada {
+    opacity: 0;
+    transform: translateY(50px);
+    animation: entradaFadeUp 0.8s ease 0.3s forwards;
+}
+
+@keyframes entradaFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Contenedor principal */
+.contenedor-principal {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 40px;
+    margin: 20px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--sombra-flotante);
+}
+
+/* Barra de progreso animada */
+.barra-progreso {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    height: 8px;
+    overflow: hidden;
+}
+
+.progreso-relleno {
+    height: 100%;
+    background: var(--gradiente-principal);
+    border-radius: 10px;
+    transition: width 1.5s ease;
+    animation: brilloProgreso 2s infinite;
+}
+
+@keyframes brilloProgreso {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Formulario moderno */
+.form-control-moderno {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    color: var(--color-texto-blanco);
+    padding: 15px 20px;
+    transition: all 0.3s ease;
+}
+
+.form-control-moderno:focus {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--color-primario);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+    color: var(--color-texto-blanco);
+}
+
+.form-control-moderno::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Estilos para el select de asunto (texto gris y borde negro) */
+.form-control-moderno option {
+    color: var(--color-texto-gris);
+    background-color: #2a2a2a;
+    border: 1px solid var(--color-borde);
+}
+
+.form-control-moderno:focus option {
+    color: var(--color-texto-blanco);
+}
+
+/* Efectos de partículas */
+.particulas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.particula {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    animation: flotarParticula 6s infinite linear;
+}
+
+@keyframes flotarParticula {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Badges y elementos adicionales */
+.badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: var(--color-texto-blanco);
+    backdrop-filter: blur(10px);
+}
+
+/* Estadísticas */
+.stats-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+/* Efecto de onda para botones */
+@keyframes ondaEfecto {
+    to {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* Botón volver arriba */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: none;
+    z-index: 1000;
+    box-shadow: var(--sombra-flotante);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contenedor-principal {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .tarjeta-proyecto:hover {
+        transform: translateY(-10px);
+    }
+    
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+}

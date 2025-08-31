@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Mi Portafolio{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-primario: #6366f1;
+            --color-secundario: #ec4899;
+            --color-acento: #10b981;
+            --color-warning: #f59e0b;
+            --gradiente-principal: linear-gradient(135deg, #6366f1 0%, #ec4899 50%, #10b981 100%);
+            --gradiente-secundario: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            --sombra-flotante: 0 20px 40px rgba(99, 102, 241, 0.15);
+            --sombra-hover: 0 30px 60px rgba(99, 102, 241, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animación de fondo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+            z-index: -1;
+            animation: fondoFlotante 15s ease-in-out infinite;
+        }
+
+        @keyframes fondoFlotante {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(1deg); }
+            66% { transform: translateY(10px) rotate(-1deg); }
+        }
+
+        /* Navbar moderna */
+        .navbar-moderna {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: var(--gradiente-principal);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--gradiente-principal);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #fbbf24 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Botones animados */
+        .btn-animado {
+            background: var(--gradiente-principal);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--sombra-flotante);
+        }
+
+        .btn-animado::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-animado:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--sombra-hover);
+            color: white;
+        }
+
+        .btn-animado:hover::before {
+            left: 100%;
+        }
+
+        /* Tarjetas con efectos 3D */
+        .tarjeta-proyecto {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .tarjeta-proyecto:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .imagen-proyecto {
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .imagen-proyecto:hover {
+            transform: scale(1.05) rotate(1deg);
+        }
+
+        .imagen-proyecto img {
+            transition: all 0.4s ease;
+            filter: brightness(0.8);
+        }
+
+        .imagen-proyecto:hover img {
+            transform: scale(1.1) rotate(2deg);
+            filter: brightness(1.1);
+        }
+
+        /* Texto con gradiente */
+        .texto-gradiente {
+            background: var(--gradiente-principal);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        /* Animaciones de entrada */
+        .animacion-entrada {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: entradaFadeUp 0.8s ease forwards;
+        }
+
+        .animacion-entrada-retrasada {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: entradaFadeUp 0.8s ease 0.3s forwards;
+        }
+
+        @keyframes entradaFadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Contenedor principal */
+        .contenedor-principal {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: var(--sombra-flotante);
+        }
+
+        /* Barra de progreso animada */
+        .barra-progreso {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+        }
+
+        .progreso-relleno {
+            height: 100%;
+            background: var(--gradiente-principal);
+            border-radius: 10px;
+            transition: width 1.5s ease;
+            animation: brilloProgreso 2s infinite;
+        }
+
+        @keyframes brilloProgreso {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Formulario moderno */
+        .form-control-moderno {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: white;
+            padding: 15px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control-moderno:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--color-primario);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            color: white;
+        }
+
+        .form-control-moderno::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Efectos de partículas */
+        .particulas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particula {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: flotarParticula 6s infinite linear;
+        }
+
+        @keyframes flotarParticula {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contenedor-principal {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .tarjeta-proyecto:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-moderna fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'portfolio:inicio' %}">
+                <i class="fas fa-code"></i> Mi Portafolio
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'inicio' %}active{% endif %}" 
+                           href="{% url 'portfolio:inicio' %}">
+                            <i class="fas fa-home"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'proyectos' %}active{% endif %}" 
+                           href="{% url 'portfolio:proyectos' %}">
+                            <i class="fas fa-project-diagram"></i> Proyectos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'contacto' %}active{% endif %}" 
+                           href="{% url 'portfolio:contacto' %}">
+                            <i class="fas fa-envelope"></i> Contacto
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main style="padding-top: 100px;">
+        {% block contenido %}
+        {% endblock %}
+    </main>
+
+    <!-- Partículas flotantes -->
+    <div class="particulas" id="particulas"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Crear partículas flotantes
+        function crearParticulas() {
+            const contenedorParticulas = document.getElementById('particulas');
+            
+            for (let i = 0; i < 50; i++) {
+                const particula = document.createElement('div');
+                particula.className = 'particula';
+                particula.style.left = Math.random() * 100 + '%';
+                particula.style.animationDelay = Math.random() * 6 + 's';
+                particula.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                contenedorParticulas.appendChild(particula);
+            }
+        }
+
+        // Animación de barras de progreso
+        function animarProgresos() {
+            const barrasProgreso = document.querySelectorAll('.progreso-relleno');
+            barrasProgreso.forEach(barra => {
+                const progreso = barra.dataset.progreso;
+                setTimeout(() => {
+                    barra.style.width = progreso + '%';
+                }, 500);
+            });
+        }
+
+        // Inicializar animaciones
+        document.addEventListener('DOMContentLoaded', function() {
+            crearParticulas();
+            animarProgresos();
+            
+            // Agregar clase de animación a elementos
+            const elementos = document.querySelectorAll('.animacion-entrada, .animacion-entrada-retrasada');
+            elementos.forEach((elemento, indice) => {
+                setTimeout(() => {
+                    elemento.style.opacity = '1';
+                    elemento.style.transform = 'translateY(0)';
+                }, indice * 200);
+            });
+        });
+
+        // Efecto de ondas en botones
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-animado')) {
+                const boton = e.target;
+                const rect = boton.getBoundingClientRect();
+                const onda = document.createElement('span');
+                const tamaño = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - tamaño / 2;
+                const y = e.clientY - rect.top - tamaño / 2;
+                
+                onda.style.cssText = `
+                    position: absolute;
+                    width: ${tamaño}px;
+                    height: ${tamaño}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255, 255, 255, 0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ondaEfecto 0.6s ease-out;
+                    pointer-events: none;
+                `;
+                
+                boton.style.position = 'relative';
+                boton.appendChild(onda);
+                
+                setTimeout(() => onda.remove(), 600);
+            }
+        });
+
+        // Definir animación de onda
+        const estiloOnda = document.createElement('style');
+        estiloOnda.textContent = `
+            @keyframes ondaEfecto {
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(estiloOnda);
+    </script>
+    
+    {% block scripts_extra %}
+    {% endblock %}
+</body>
+</html>

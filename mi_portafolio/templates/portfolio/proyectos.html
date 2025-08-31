@@ -1,0 +1,165 @@
+{% extends 'portfolio/base.html' %}
+
+{% block titulo %}Proyectos - Mi Portafolio{% endblock %}
+
+{% block contenido %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-12">
+            <!-- Encabezado -->
+            <div class="text-center mb-5 animacion-entrada">
+                <h1 class="display-4 texto-gradiente mb-3">
+                    <i class="fas fa-rocket"></i> Mis Proyectos
+                </h1>
+                <p class="lead text-white-50">
+                    Explora mi trabajo y las tecnologías que domino
+                </p>
+                <div class="d-flex justify-content-center gap-4 mt-4">
+                    <div class="text-center">
+                        <h3 class="texto-gradiente">{{ total_proyectos }}</h3>
+                        <small class="text-white-50">Total</small>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="texto-gradiente">{{ proyectos_activos }}</h3>
+                        <small class="text-white-50">En Desarrollo</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyectos en desarrollo -->
+            {% if proyectos_en_desarrollo %}
+            <div class="mb-5 animacion-entrada-retrasada">
+                <h3 class="texto-gradiente mb-4">
+                    <i class="fas fa-cogs"></i> Proyectos en Desarrollo
+                </h3>
+                <div class="row">
+                    {% for proyecto in proyectos_en_desarrollo %}
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="tarjeta-proyecto h-100 p-4">
+                            <div class="imagen-proyecto mb-3">
+                                <div style="height: 200px; 
+                                           background: var(--gradiente-secundario);
+                                           border-radius: 15px;
+                                           display: flex;
+                                           align-items: center;
+                                           justify-content: center;
+                                           position: relative;
+                                           overflow: hidden;">
+                                    <i class="fas fa-code" style="font-size: 3rem; color: white; opacity: 0.8;"></i>
+                                    <div style="position: absolute; 
+                                               top: 10px; 
+                                               right: 10px; 
+                                               background: rgba(245, 158, 11, 0.9); 
+                                               color: white; 
+                                               padding: 5px 10px; 
+                                               border-radius: 15px; 
+                                               font-size: 0.8rem;">
+                                        <i class="fas fa-spinner fa-spin"></i> En Desarrollo
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h5 class="texto-gradiente mb-2">{{ proyecto.title }}</h5>
+                            <p class="text-white-50 mb-3">{{ proyecto.description }}</p>
+                            
+                            <!-- Barra de progreso -->
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <small class="text-white-50">Progreso</small>
+                                    <small class="text-white-50">{{ proyecto.progreso }}%</small>
+                                </div>
+                                <div class="barra-progreso">
+                                    <div class="progreso-relleno" data-progreso="{{ proyecto.progreso }}"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Tecnologías -->
+                            <div class="mb-3">
+                                <small class="text-white-50 d-block mb-2">Tecnologías:</small>
+                                <div class="d-flex flex-wrap gap-1">
+                                    {% for tech in proyecto.tecnologias %}
+                                    <span class="badge" style="background: rgba(99, 102, 241, 0.3); font-size: 0.7rem;">
+                                        {{ tech }}
+                                    </span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <button class="btn btn-sm btn-animado w-100">
+                                    <i class="fas fa-eye me-1"></i> Ver Detalles
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Proyectos completados -->
+            {% if proyectos_completados %}
+            <div class="mb-5 animacion-entrada-retrasada">
+                <h3 class="texto-gradiente mb-4">
+                    <i class="fas fa-check-circle"></i> Proyectos Completados
+                </h3>
+                <div class="row">
+                    {% for proyecto in proyectos_completados %}
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="tarjeta-proyecto h-100 p-4">
+                            <div class="imagen-proyecto mb-3">
+                                <div style="height: 200px; 
+                                           background: var(--gradiente-principal);
+                                           border-radius: 15px;
+                                           display: flex;
+                                           align-items: center;
+                                           justify-content: center;
+                                           position: relative;
+                                           overflow: hidden;">
+                                    <i class="fas fa-trophy" style="font-size: 3rem; color: white; opacity: 0.8;"></i>
+                                    <div style="position: absolute; 
+                                               top: 10px; 
+                                               right: 10px; 
+                                               background: rgba(16, 185, 129, 0.9); 
+                                               color: white; 
+                                               padding: 5px 10px; 
+                                               border-radius: 15px; 
+                                               font-size: 0.8rem;">
+                                        <i class="fas fa-check"></i> Completado
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h5 class="texto-gradiente mb-2">{{ proyecto.title }}</h5>
+                            <p class="text-white-50 mb-3">{{ proyecto.description }}</p>
+                            
+                            <!-- Tecnologías -->
+                            <div class="mb-3">
+                                <small class="text-white-50 d-block mb-2">Tecnologías:</small>
+                                <div class="d-flex flex-wrap gap-1">
+                                    {% for tech in proyecto.tecnologias %}
+                                    <span class="badge" style="background: rgba(16, 185, 129, 0.3); font-size: 0.7rem;">
+                                        {{ tech }}
+                                    </span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto d-flex gap-2">
+                                <button class="btn btn-sm btn-animado flex-fill">
+                                    <i class="fas fa-external-link-alt me-1"></i> Ver Demo
+                                </button>
+                                <button class="btn btn-sm btn-outline-light">
+                                    <i class="fab fa-github"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

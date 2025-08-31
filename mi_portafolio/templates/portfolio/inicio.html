@@ -1,0 +1,153 @@
+{% extends 'portfolio/base.html' %}
+
+{% block titulo %}Inicio - Mi Portafolio{% endblock %}
+
+{% block contenido %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="contenedor-principal animacion-entrada">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <div class="mb-4">
+                            <h1 class="display-4 texto-gradiente mb-3">
+                                {{ saludo }} {{ icono_saludo }}
+                            </h1>
+                            <h2 class="h3 text-white mb-3">
+                                Soy <span class="texto-gradiente">{{ nombre }}</span>
+                            </h2>
+                            <h3 class="h5 text-white-50 mb-4">{{ profesion }}</h3>
+                            
+                            <p class="lead text-white mb-4" style="line-height: 1.8;">
+                                {{ biografia }}
+                            </p>
+                            
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="{% url 'portfolio:proyectos' %}" 
+                                   class="btn btn-animado">
+                                    <i class="fas fa-rocket me-2"></i>
+                                    Ver Proyectos
+                                </a>
+                                <a href="{% url 'portfolio:contacto' %}" 
+                                   class="btn btn-outline-light btn-animado"
+                                   style="border: 2px solid rgba(255,255,255,0.3);">
+                                    <i class="fas fa-paper-plane me-2"></i>
+                                    Contáctame
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Habilidades -->
+                        <div class="mt-5 animacion-entrada-retrasada">
+                            <h4 class="texto-gradiente mb-3">
+                                <i class="fas fa-star"></i> Tecnologías Favoritas
+                            </h4>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge" 
+                                      style="background: rgba(255,255,255,0.2); 
+                                             padding: 8px 15px; 
+                                             border-radius: 20px; 
+                                             font-size: 0.9rem;
+                                             backdrop-filter: blur(10px);">
+                                    Python
+                                </span>
+                                <span class="badge" 
+                                      style="background: rgba(255,255,255,0.2); 
+                                             padding: 8px 15px; 
+                                             border-radius: 20px; 
+                                             font-size: 0.9rem;
+                                             backdrop-filter: blur(10px);">
+                                    Django
+                                </span>
+                                <span class="badge" 
+                                      style="background: rgba(255,255,255,0.2); 
+                                             padding: 8px 15px; 
+                                             border-radius: 20px; 
+                                             font-size: 0.9rem;
+                                             backdrop-filter: blur(10px);">
+                                    JavaScript
+                                </span>
+                                <span class="badge" 
+                                      style="background: rgba(255,255,255,0.2); 
+                                             padding: 8px 15px; 
+                                             border-radius: 20px; 
+                                             font-size: 0.9rem;
+                                             backdrop-filter: blur(10px);">
+                                    Bootstrap
+                                </span>
+                                <span class="badge" 
+                                      style="background: rgba(255,255,255,0.2); 
+                                             padding: 8px 15px; 
+                                             border-radius: 20px; 
+                                             font-size: 0.9rem;
+                                             backdrop-filter: blur(10px);">
+                                    CSS
+                                </span>
+                                <span class="badge" 
+                                      style="background: rgba(255,255,255,0.2); 
+                                             padding: 8px 15px; 
+                                             border-radius: 20px; 
+                                             font-size: 0.9rem;
+                                             backdrop-filter: blur(10px);">
+                                    HTML
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 text-center">
+                        <div class="imagen-proyecto animacion-entrada-retrasada">
+                            <div style="width: 250px; 
+                                        height: 250px; 
+                                        background: var(--gradiente-principal);
+                                        border-radius: 50%;
+                                        margin: 0 auto;
+                                        display: flex;
+                                        align-items: center;
+                                        justify-content: center;
+                                        box-shadow: var(--sombra-flotante);
+                                        transition: all 0.4s ease;">
+                                <i class="fas fa-user" style="font-size: 4rem; color: white;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Estadísticas rápidas -->
+            <div class="row mt-5 animacion-entrada-retrasada">
+                <div class="col-md-4 mb-3">
+                    <div class="text-center p-4" 
+                         style="background: rgba(16, 185, 129, 0.1); 
+                                backdrop-filter: blur(20px); 
+                                border-radius: 20px;
+                                border: 1px solid rgba(16, 185, 129, 0.3);">
+                        <h3 class="texto-gradiente">3+</h3>
+                        <p class="text-white-50">Proyectos Completados</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="text-center p-4" 
+                         style="background: rgba(236, 72, 153, 0.1); 
+                                backdrop-filter: blur(20px); 
+                                border-radius: 20px;
+                                border: 1px solid rgba(236, 72, 153, 0.3);">
+                        <h3 class="texto-gradiente">2</h3>
+                        <p class="text-white-50">En Desarrollo</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="text-center p-4" 
+                         style="background: rgba(99, 102, 241, 0.1); 
+                                backdrop-filter: blur(20px); 
+                                border-radius: 20px;
+                                border: 1px solid rgba(99, 102, 241, 0.3);">
+                        <h3 class="texto-gradiente">100%</h3>
+                        <p class="text-white-50">Dedicación</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
